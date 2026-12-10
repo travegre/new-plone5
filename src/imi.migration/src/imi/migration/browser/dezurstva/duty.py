@@ -23,14 +23,14 @@ COPY_FIELDS = (
 )
 
 TEAM_FIELDS = (
-    ('dezurni_zdravnik', u'dežurni zdravnik'),
+    ('dezurni_zdravnik', u'DEŽURNI ZDRAVNIK'),
     ('nadzorni_zdravnik', u'nadzorni zdravnik'),
     ('specializant', u'specializant na usposabljanju'),
-    ('sarsifon', u'Virološki laboratoriji'),
-    ('bakterioloski_tehnik', u'Urgentni laboratorij'),
-    ('inoqula_tehnik', u'BMK laboratorij'),
+    ('sarsifon', u'VIROLOG'),
+    ('bakterioloski_tehnik', u'BAKTERIOLOG'),
+    ('inoqula_tehnik', u'INOQULA'),
     ('sprejem_predpriprava_tehnik', u'sprejem/predpriprava'),
-    ('vpis', u'vpis'),
+    ('vpis', u'VPIS'),
 )
 
 READINESS_FIELDS = (
