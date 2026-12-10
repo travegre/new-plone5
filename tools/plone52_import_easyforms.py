@@ -135,6 +135,14 @@ def apply_record(obj, record):
                 pass
     apply_metadata(obj, record)
     obj.reindexObject()
+    obj.reindexObjectSecurity()
+    site = plone.api.portal.get()
+    catalog = site.portal_catalog
+    path = '/'.join(obj.getPhysicalPath())
+    catalog.catalog_object(obj, path)
+    if not any(brain.getPath() == path for brain in
+               catalog.unrestrictedSearchResults(id=obj.getId())):
+        raise RuntimeError('Missing catalog entry: %s' % path)
 
 
 def run(app, input_dir):

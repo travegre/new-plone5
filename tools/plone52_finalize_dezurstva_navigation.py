@@ -88,6 +88,14 @@ def run(app):
                 pass
             if callable(mover):
                 mover(obj_id, position)
+            if getattr(obj, 'portal_type', None) == 'EasyForm':
+                catalog = site.portal_catalog
+                path = '/'.join(obj.getPhysicalPath())
+                catalog.catalog_object(obj, path)
+                if not any(brain.getPath() == path for brain in
+                           catalog.unrestrictedSearchResults(id=obj.getId())):
+                    raise RuntimeError('Missing catalog entry: %s' % path)
+
             print('%d. /dezurstva/%s type=%s state=%s exclude_from_nav=%r' % (
                 position + 1,
                 obj_id,
