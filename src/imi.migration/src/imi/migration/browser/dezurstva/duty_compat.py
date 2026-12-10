@@ -154,6 +154,7 @@ class DutyChangeRequestView(BrowserView):
 <title>Sprememba dežurstva</title>
 <link rel="stylesheet" href="%s" />
 <link rel="stylesheet" href="%s" />
+<script src="%s/++resource++imi.migration/staff_sort.js?v=20261210-1"></script>
 </head><body class="imi-duty-public imi-duty-change-request">
 <div id="okolo"><div id="okol">
 <a href="%s"><img id="logo" src="%s" alt="IMI" /></a>
@@ -161,7 +162,7 @@ class DutyChangeRequestView(BrowserView):
 <div class="legacy-easyform-wrap">%s</div>
 <p class="change-request-back"><a href="%s">Nazaj</a></p>
 </div></div></body></html>''' % (
-            css_url, easyform_css, home_url, logo_url, home_url, body, home_url)
+            css_url, easyform_css, portal_url, home_url, logo_url, home_url, body, home_url)
 
 
 class DutyExportView(BaseDutyExportView):
