@@ -17,6 +17,9 @@
         <script tal:attributes="src string:${site/absolute_url}/++resource++imi.migration/dezurstva/dezurstva_admin.js"></script>
         
 
+        <p tal:condition="python:site.get('spremeni-dezurstvo') is not None"><a tal:attributes="href string:${site/absolute_url}/spremeni-dezurstvo">Sprememba dežurstva</a> — <a tal:attributes="href string:${site/absolute_url}/spremeni-dezurstvo/edit">Uredi obrazec</a></p>
+        
+
         <form tal:attributes="action string:${site/absolute_url}/@@izberi_dezurstvo"
               method="get"
               class="enableFormTabbing pat-formautofocus">

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Compatibility helpers for the Dežurstva public frontend."""
 from datetime import date, datetime, timedelta
+from ..common.change_request import ChangeRequestView
 from io import BytesIO
 
 from plone import api
@@ -124,45 +125,12 @@ class DutyHomeView(BaseDutyHomeView):
         return DutyPublicView(self.context, self.request)()
 
 
-class DutyChangeRequestView(BrowserView):
-    """Render the EasyForm in the legacy public Dežurstva shell."""
-
-    def __call__(self):
-        form = api.portal.get().get('spremeni-dezurstvo')
-        if form is None:
-            self.request.response.setStatus(404)
-            return u'Obrazec Sprememba dežurstva ne obstaja.'
-
-        from collective.easyform.browser.view import EasyFormFormEmbedded
-
-        class PublicEasyForm(EasyFormFormEmbedded):
-            def action(inner_self):
-                base = api.portal.get().absolute_url() + '/@@dezurstva-change-request'
-                datum = str(inner_self.request.form.get('datum') or '').strip()
-                return base + (('?datum=' + datum) if datum else '')
-
-        embedded = PublicEasyForm(form, self.request)
-        embedded.update()
-        body = embedded.render()
-        portal_url = api.portal.get().absolute_url()
-        css_url = portal_url + '/++resource++imi.migration/dezurstva/dezurstva_public.css'
-        easyform_css = portal_url + '/++resource++easyform.css'
-        logo_url = portal_url + '/++resource++imi.migration/logo.png'
-        home_url = portal_url
-        return u'''<!DOCTYPE html>
-<html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sprememba dežurstva</title>
-<link rel="stylesheet" href="%s" />
-<link rel="stylesheet" href="%s" />
-<script src="%s/++resource++imi.migration/staff_sort.js?v=20261210-1"></script>
-</head><body class="imi-duty-public imi-duty-change-request">
-<div id="okolo"><div id="okol">
-<a href="%s"><img id="logo" src="%s" alt="IMI" /></a>
-<h1><a href="%s"> DEŽURSTVA IN PRIPRAVLJENOST</a></h1>
-<div class="legacy-easyform-wrap">%s</div>
-<p class="change-request-back"><a href="%s">Nazaj</a></p>
-</div></div></body></html>''' % (
-            css_url, easyform_css, portal_url, home_url, logo_url, home_url, body, home_url)
+class DutyChangeRequestView(ChangeRequestView):
+    form_id = 'spremeni-dezurstvo'
+    form_title = u'Sprememba dežurstva'
+    site_heading = u'DEŽURSTVA IN PRIPRAVLJENOST'
+    request_view = '@@dezurstva-change-request'
+    public_view = '@@dezurstva-public'
 
 
 class DutyExportView(BaseDutyExportView):

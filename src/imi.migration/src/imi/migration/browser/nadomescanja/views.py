@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Nadomeščanja public, admin, edit, export and request views."""
 from datetime import date, timedelta
+from ..common.change_request import ChangeRequestView
 from io import BytesIO
 import json
 
@@ -358,30 +359,9 @@ class ReplacementsExportView(ReplacementsBase):
         return payload.getvalue()
 
 
-class ReplacementsChangeRequestView(ReplacementsBase):
-    template = ViewPageTemplateFile('replacements_form.pt')
-
-    def __call__(self):
-        form = self.portal.get('sprememba-nadomescanja')
-        if form is None:
-            self.request.response.setStatus(404)
-            return u'Obrazec Sprememba nadomeščanja ne obstaja.'
-        from collective.easyform.browser.view import EasyFormFormEmbedded
-        embedded = EasyFormFormEmbedded(form, self.request)
-        original_action = embedded.action
-        proxy_url = self.portal.absolute_url() + '/@@nadomescanja-change-request'
-        embedded.action = lambda: proxy_url
-        embedded.update()
-        self.form_html = embedded.render()
-        embedded.action = original_action
-        return self.template()
-
-    def rendered_form(self):
-        return self.form_html
-
-    def requested_date(self):
-        try:
-            return parse_date(
-                self.request.form.get('datum'), default_today=True).strftime('%Y-%m-%d')
-        except ValueError:
-            return date.today().strftime('%Y-%m-%d')
+class ReplacementsChangeRequestView(ChangeRequestView):
+    form_id = 'sprememba-nadomescanja'
+    form_title = u'Sprememba nadomeščanja'
+    site_heading = u'NADOMEŠČANJA - ENOTE'
+    request_view = '@@nadomescanja-change-request'
+    public_view = '@@nadomescanja-public'

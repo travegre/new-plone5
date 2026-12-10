@@ -11,6 +11,7 @@ import os
 import sys
 
 import plone.api
+from plone.app.textfield.value import RichTextValue
 from zope.component.hooks import setSite
 
 SCRIPT_BASENAME = 'plone52_import_easyforms.py'
@@ -125,7 +126,11 @@ def apply_record(obj, record):
     ):
         if name in record:
             try:
-                setattr(obj, name, record[name])
+                value = record[name]
+                if name in ('thanksPrologue', 'thanksEpilogue') and isinstance(value, str):
+                    value = RichTextValue(raw=value, mimeType='text/html',
+                                          outputMimeType='text/x-html-safe')
+                setattr(obj, name, value)
             except Exception:
                 pass
     apply_metadata(obj, record)

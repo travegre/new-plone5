@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:tal="http://xml.zope.org/namespaces/tal">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title tal:content="view/form_title">Sprememba nadomeščanja</title>
+  <link rel="stylesheet" tal:attributes="href string:${view/portal_url}/++resource++imi.migration/dezurstva/dezurstva_public.css" />
+  <link rel="stylesheet" tal:attributes="href string:${view/portal_url}/++resource++easyform.css" />
+  <script tal:attributes="src string:${view/portal_url}/++resource++imi.migration/staff_sort.js?v=20261210-1"></script>
+</head>
+<body class="imi-duty-public imi-duty-change-request">
+<div id="okolo"><div id="okol">
+  <a tal:attributes="href view/portal_url"><img id="logo" tal:attributes="src string:${view/portal_url}/++resource++imi.migration/logo.png" alt="IMI" /></a>
+  <h1><a tal:attributes="href view/portal_url" tal:content="view/site_heading">NADOMEŠČANJA - ENOTE</a></h1>
+  <div class="legacy-easyform-wrap" tal:content="structure view/rendered_form">form</div>
+  <p class="change-request-back"><a tal:attributes="href view/back_url">Nazaj</a></p>
+</div></div>
+</body></html>

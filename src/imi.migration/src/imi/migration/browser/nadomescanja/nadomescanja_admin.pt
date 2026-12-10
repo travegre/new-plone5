@@ -15,6 +15,8 @@
       <link rel="stylesheet" tal:attributes="href string:${site/absolute_url}/++resource++imi.migration/nadomescanja/nadomescanja_admin.css" />
       <link rel="stylesheet" tal:attributes="href string:${site/absolute_url}/++resource++imi.migration/dezurstva/dezurstva_admin.css" />
      
+      <p tal:condition="python:site.get('sprememba-nadomescanja') is not None"><a tal:attributes="href string:${site/absolute_url}/sprememba-nadomescanja">Sprememba nadomeščanja</a> — <a tal:attributes="href string:${site/absolute_url}/sprememba-nadomescanja/edit">Uredi obrazec</a></p>
+     
       <form tal:attributes="action string:${site/absolute_url}/@@nadomescanja-select"
             method="get" class="enableFormTabbing pat-formautofocus">
         <fieldset>

@@ -16,10 +16,4 @@ class StaffImportView(BaseStaffImportView):
 
 
 class DutyChangeRequestView(BaseDutyChangeRequestView):
-    def __call__(self):
-        rendered = super(DutyChangeRequestView, self).__call__()
-        if not isinstance(rendered, str):
-            return rendered
-        return rendered.replace(
-            '/++resource++imi.migration/dezurstva/dezurstva_public.css',
-            '/++resource++imi.migration/dezurstva/dezurstva_public.css')
+    pass
