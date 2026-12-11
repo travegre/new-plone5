@@ -45,14 +45,12 @@
             <h2 class="section-heading left-heading">DEŽURNA EKIPA</h2>
             <p></p>
             <table id="levaTabela" class="legacy-table">
-              <tbody tal:define="global priprava_index python: 0">
+              <tbody>
                 <tr tal:repeat="row view/team_rows">
                   <td style="white-space: nowrap;"
-                      tal:content="python: ('SPREJEM/PRIPRAVA DOP.' if priprava_index == 0 else 'SPREJEM/PRIPRAVA POP.') if row['label'] == 'sprejem/predpriprava' else row['label']">
+                      tal:content="row/label">
                   </td>
                   <td tal:content="row/name">Ime Priimek</td>
-
-                  <tal:counter define="global priprava_index python: priprava_index + (1 if row['label'] == 'sprejem/predpriprava' else 0)" />
                 </tr>
               </tbody>
             </table>

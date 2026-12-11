@@ -92,6 +92,9 @@ class IDutyRosterDay(model.Schema):
         'inoqula_tehnik', SelectFieldWidget,
         wrapper_css_class='duty-roster-field duty-roster-third')
     form.widget(
+        'sprejem_predpriprava_tehnik_dop', SelectFieldWidget,
+        wrapper_css_class='duty-roster-field duty-roster-third')
+    form.widget(
         'sprejem_predpriprava_tehnik', SelectFieldWidget,
         wrapper_css_class='duty-roster-field duty-roster-third')
     form.widget(
@@ -141,7 +144,8 @@ class IDutyRosterDay(model.Schema):
     izobrazevanje = _staff_tuple(u'Izobraževanje')
     bakterioloski_tehnik = _staff_tuple(u'Urgentni laboratorij')
     inoqula_tehnik = _staff_tuple(u'BMK laboratorij')
-    sprejem_predpriprava_tehnik = _staff_tuple(u'Sprejem/predpriprava')
+    sprejem_predpriprava_tehnik_dop = _staff_tuple(u'Sprejem/priprava dop.')
+    sprejem_predpriprava_tehnik = _staff_tuple(u'Sprejem/priprava pop.')
     vpis = _staff_tuple(u'Vpis')
     intervencijska_skupina = _staff_tuple(u'Intervencijska skupina')
     intervencijska_skupina_telefon = _textline(u'Intervencijska skupina telefon')

@@ -16,7 +16,8 @@ ROSTER_FOLDER_ID = 'dezurstva-1'
 COPY_FIELDS = (
     'dezurni_zdravnik', 'nadzorni_zdravnik', 'specializant', 'sarsifon',
     'dezurni_tehnik', 'izobrazevanje', 'bakterioloski_tehnik',
-    'inoqula_tehnik', 'sprejem_predpriprava_tehnik', 'vpis',
+    'inoqula_tehnik', 'sprejem_predpriprava_tehnik_dop',
+    'sprejem_predpriprava_tehnik', 'vpis',
     'intervencijska_skupina', 'intervencijska_skupina_telefon',
     'BOR', 'HIV', 'HUM', 'IT', 'PRZ', 'KLM', 'KOV', 'VINVZV', 'VINDIF',
     'WHO', 'kiestra', 'klukca',
@@ -29,7 +30,8 @@ TEAM_FIELDS = (
     ('sarsifon', u'VIROLOG'),
     ('bakterioloski_tehnik', u'BAKTERIOLOG'),
     ('inoqula_tehnik', u'INOQULA'),
-    ('sprejem_predpriprava_tehnik', u'sprejem/predpriprava'),
+    ('sprejem_predpriprava_tehnik_dop', u'SPREJEM/PRIPRAVA DOP.'),
+    ('sprejem_predpriprava_tehnik', u'SPREJEM/PRIPRAVA POP.'),
     ('vpis', u'VPIS'),
 )
 
